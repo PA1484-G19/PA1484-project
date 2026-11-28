@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 class Fetcher:
-    net_tranport_mode_to_transport_mode = {
+    net_transport_mode_to_transport_mode = {
         'BOAT': TransportMode('Ferry'),
         'BUS': TransportMode('Bus'),
         'TRAIN': TransportMode('Train'),
@@ -87,7 +87,7 @@ class Fetcher:
                     )(self.date_pattern.match(i['realtime'])),
                     i['route']['designation'],
                     i['route']['destination']['name'],
-                    self.net_tranport_mode_to_transport_mode[
+                    self.net_transport_mode_to_transport_mode[
                         i['route']['transport_mode']
                     ],
                     'Canceled'
