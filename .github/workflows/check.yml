@@ -52,3 +52,11 @@ jobs:
             - uses: actions/checkout@v7.0.1
             - run: sudo apt install -y micropython
             - run: find project/ -name '*.py'|xargs -I. micropython -X compile-only .
+    spell-check:
+        name: Spell checking (typos)
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7.0.1
+            - uses: crate-ci/typos@v1.52.2
+              with:
+                    files: project/

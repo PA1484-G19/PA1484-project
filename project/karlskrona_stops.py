@@ -22,7 +22,7 @@ stops = {
     StopID(740074437): 'Pottholmen brygga',
     StopID(740017997): 'Karlskrona Marinmuseum',
     StopID(740022976): 'Verkö färjeterminalen',
-    # Linjetrafikstopp
+    # Line traffic stops
     StopID(740032193): 'Lyckeby Slottsbacken',
     StopID(740031800): 'Karlskrona Amiralen',
     StopID(740032169): 'Järavägen',
@@ -114,7 +114,7 @@ stops = {
     StopID(740024365): 'Sjukhuset huvudentrén',
     StopID(740031832): 'Hälsovägen',
     StopID(740031831): 'Kyrkogården',
-    # Anna stopp
+    # Other stops
     StopID(740031997): 'Mariefors',
     StopID(740011100): 'Mölletorp',
     StopID(740031996): 'Augerums kyrka',
