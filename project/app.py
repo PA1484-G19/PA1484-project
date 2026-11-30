@@ -47,9 +47,12 @@ class App:
         )
 
         self.title_screen = TitleScreen(self.tile1)
-        self.departure_screen = DepartureScreen(
-            self.tile2, self.settings, self.data, self.fetcher.refetch
-        )
+        self.departure_screen = DepartureScreen(self.tile2, self.settings, self.data)
         self.settings_screen = SettingsScreen(
-            self.tile3, self.data, self.settings, self.savesystem, self.fetcher
+            self.tile3,
+            self.data,
+            self.settings,
+            self.savesystem,
+            self.fetcher,
+            self.fetcher.refetch,
         )

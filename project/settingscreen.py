@@ -4,6 +4,8 @@ import lvgl as lv
 
 TYPE_CHECKING = False
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from data import Data
     from fetcher import Fetcher
     from savesystem import SaveSystem
@@ -22,6 +24,7 @@ class SettingsScreen:
         settings: Settings,
         savesystem: SaveSystem,
         fetcher: Fetcher,
+        refresh: Callable[[], None],
     ):
         self.tile = tile
         self.data = data
@@ -64,6 +67,10 @@ class SettingsScreen:
         self.transport_dropdown.add_event_cb(
             self._on_transport_changed, lv.EVENT.VALUE_CHANGED, None
         )
+
+        self.refresh_btn = lv.button(tile)
+        lv.label(self.refresh_btn).set_text('Refresh departurescreen')
+        self.refresh_btn.add_event_cb(lambda _event: refresh(), lv.EVENT.CLICKED, None)
 
         self.save_btn = Button(self.container)
         lv.label(self.save_btn).set_text('Save as Default')

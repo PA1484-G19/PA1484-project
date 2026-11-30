@@ -2,15 +2,16 @@ import lvgl as lv
 
 TYPE_CHECKING = False
 if TYPE_CHECKING:
-    from collections.abc import Callable
-
     from data import Data
     from settings import Settings
 
 
 class DepartureScreen:
     def __init__(
-        self, tile: lv.obj, settings: Settings, data: Data, refresh: Callable[[], None]
+        self,
+        tile: lv.obj,
+        settings: Settings,
+        data: Data,
     ):
         self.settings = settings
         self.data = data
@@ -24,11 +25,6 @@ class DepartureScreen:
         self.departure_list = lv.list(tile)
         self.departure_list.set_size(lv.pct(100), lv.pct(60))
         self.departure_list.align(lv.ALIGN.BOTTOM_MID, 0, 0)
-
-        self.refresh_btn = lv.button(tile)
-        lv.label(self.refresh_btn).set_text('Refresh')
-        self.refresh_btn.align(lv.ALIGN.TOP_RIGHT, -16, 16)
-        self.refresh_btn.add_event_cb(lambda _event: refresh(), lv.EVENT.CLICKED, None)
 
         self.settings_has_changed()
 
