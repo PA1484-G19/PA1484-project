@@ -6,7 +6,7 @@ TYPE_CHECKING = False
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from data import Data
+    from data import Data, StopID
     from fetcher import Fetcher
     from savesystem import SaveSystem
     from settings import Settings
@@ -33,6 +33,7 @@ class SettingsScreen:
         self.fetcher = fetcher
 
         self.STOPS = data.get_stops()
+        self.filtered_stops = self.STOPS
         self.TRANSPORT_MODES = list(data.get_transport_modes()) + ['All']
 
         saved = self.savesystem.load()
@@ -92,6 +93,26 @@ class SettingsScreen:
             self._on_status_timer, STATUS_REFRESH_MS, None
         )
 
+        # Create search field
+        self.search_input = lv.textarea(self.container)
+        self.search_input.set_width(lv.pct(100))
+        self.search_input.set_one_line(True)
+        self.search_input.set_placeholder_text('Search for a stop...')
+
+        # Create keyboard
+        self.keyboard = lv.keyboard(self.tile)
+        self.keyboard.set_textarea(self.search_input)
+        self.keyboard.add_flag(lv.obj.FLAG.HIDDEN)
+
+        # Detect changes in the search field
+        self.search_input.add_event_cb(
+            self._on_search_changed, lv.EVENT.VALUE_CHANGED, None
+        )
+        self.search_input.add_event_cb(self._on_search_focused, lv.EVENT.FOCUSED, None)
+
+        # Detect when the done button on the keyboard is pressed
+        self.keyboard.add_event_cb(self._on_keyboard_event, lv.EVENT.READY, None)
+
     def _update_status(self):
         """Show the Wi-Fi state and how old the selected stop's live data is."""
         status = self.fetcher.status()
@@ -132,6 +153,36 @@ class SettingsScreen:
             return
         self.settings.set_current_stop(self.STOPS[idx - 1])
         self._update_status()
+
+    def search_stops(self, search_text: str) -> tuple[StopID, ...]:
+        filtered_stops = []
+        for stop in self.STOPS:
+            if search_text.lower() in self.data.stop_get_name(stop).lower():
+                filtered_stops.append(stop)
+        return tuple(filtered_stops)
+
+    def _on_search_changed(self, _event):
+        searched_text = self.search_input.get_text()
+        filtered_stops = self.search_stops(searched_text)
+
+        options = ['Select a stop...'] + [
+            self.data.stop_get_name(stop) for stop in filtered_stops
+        ]
+
+        self.stop_dropdown.set_options('\n'.join(options))
+        self.filtered_stops = filtered_stops
+
+    def _on_keyboard_event(self, _event):
+        self.keyboard.add_flag(lv.obj.FLAG.HIDDEN)
+
+    def _on_search_focused(self, _event):
+        self.keyboard.remove_flag(lv.obj.FLAG.HIDDEN)
+
+    def _on_stop_changed(self, _event):
+        idx = self.stop_dropdown.get_selected()
+        if idx == 0:
+            return
+        self.settings.set_current_stop(self.filtered_stops[idx - 1])
 
     def _on_transport_changed(self, _event):
         idx = self.transport_dropdown.get_selected()
