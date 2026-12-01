@@ -3,6 +3,7 @@ from board_lvgl import start_board
 from data import Data
 from departurescreen import DepartureScreen
 from fetcher import Fetcher
+from journeyscreen import JourneyScreen
 from savesystem import SaveSystem
 from settings import Settings
 from settingscreen import SettingsScreen
@@ -34,7 +35,8 @@ class App:
 
         self.tile1 = self.tileview.add_tile(0, 0, lv.DIR.RIGHT)
         self.tile2 = self.tileview.add_tile(1, 0, lv.DIR.LEFT | lv.DIR.RIGHT)
-        self.tile3 = self.tileview.add_tile(2, 0, lv.DIR.LEFT)
+        self.tile3 = self.tileview.add_tile(2, 0, lv.DIR.LEFT | lv.DIR.RIGHT)
+        self.tile4 = self.tileview.add_tile(3, 0, lv.DIR.LEFT)
 
         self.data = Data()
         self.savesystem = SaveSystem()
@@ -56,3 +58,4 @@ class App:
             self.fetcher,
             self.fetcher.refetch,
         )
+        self.journey_screen = JourneyScreen(self.tile4, self.data)
