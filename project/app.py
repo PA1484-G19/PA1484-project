@@ -59,3 +59,4 @@ class App:
             self.fetcher.refetch,
         )
         self.journey_screen = JourneyScreen(self.tile4, self.data)
+        
